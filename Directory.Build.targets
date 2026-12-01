@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- Copy puzzle inputs next to the binary, so runs from the IDE find them too.
+       Lives in .targets because default items don't exist yet when .props is evaluated. -->
+  <ItemGroup>
+    <None Update="Inputs\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

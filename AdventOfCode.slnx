@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AdventOfCode2026/AdventOfCode2026.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+artifacts/
+
+# IDEs
+.idea/
+.vs/
+.vscode/
+*.user
+*.DotSettings.user
+
+# OS
+.DS_Store
+
+# Puzzle inputs are personal and shouldn't be shared publicly
+src/AdventOfCode*/Inputs/*
+!src/AdventOfCode*/Inputs/.gitkeep
+
+# Local mise overrides / secrets (AOC_SESSION)
+mise.local.toml

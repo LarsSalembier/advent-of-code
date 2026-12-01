@@ -1,0 +1,22 @@
+[tools]
+dotnet = "10"
+
+[env]
+# Year the tasks operate on (src/AdventOfCode<year>)
+AOC_YEAR = "2026"
+DOTNET_CLI_TELEMETRY_OPTOUT = "1"
+DOTNET_NOLOGO = "1"
+# Put secrets like AOC_SESSION in mise.local.toml (gitignored)
+
+[tasks.build]
+description = "Build the solution"
+run = "dotnet build AdventOfCode.slnx"
+
+[tasks.solve]
+description = "Solve the latest day, or pass days / 'all' (e.g. `mise solve 3 5`)"
+dir = "src/AdventOfCode{{env.AOC_YEAR}}"  # AoCHelper reads Inputs/ relative to the working dir
+run = "dotnet run -c Release --"
+
+[tasks.format]
+description = "Format code with dotnet format"
+run = "dotnet format AdventOfCode.slnx"

@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a day (class + input). Downloads the input if AOC_SESSION is set"
+#USAGE arg "<day>" help="Day number, e.g. 3"
+#USAGE flag "-y --year <year>" env="AOC_YEAR" help="Puzzle year"
+set -euo pipefail
+
+year="${usage_year:?}"
+day=$((10#${usage_day:?}))
+dd=$(printf '%02d' "$day")
+project="src/AdventOfCode$year"
+class="$project/Day_$dd.cs"
+input="$project/Inputs/$dd.txt"
+
+if [[ ! -d "$project" ]]; then
+  echo "No project at $project. Create it first (see README)." >&2
+  exit 1
+fi
+
+if [[ -e "$class" ]]; then
+  echo "$class already exists, skipping"
+else
+  cat > "$class" <<CS
+namespace AdventOfCode$year;
+
+public class Day_$dd : BaseDay
+{
+    private readonly string[] _lines;
+
+    public Day_$dd()
+    {
+        _lines = File.ReadAllLines(InputFilePath);
+    }
+
+    public override ValueTask<string> Solve_1() => new("TODO");
+
+    public override ValueTask<string> Solve_2() => new("TODO");
+}
+CS
+  echo "Created $class"
+fi
+
+if [[ -s "$input" ]]; then
+  echo "$input already exists, skipping"
+elif [[ -n "${AOC_SESSION:-}" ]]; then
+  curl -fsS "https://adventofcode.com/$year/day/$day/input" \
+    -H "Cookie: session=$AOC_SESSION" \
+    -A "${AOC_USER_AGENT:-personal advent-of-code repo (mise new task)}" \
+    -o "$input"
+  echo "Downloaded $input"
+else
+  touch "$input"
+  echo "Created empty $input (set AOC_SESSION in mise.local.toml to auto-download)"
+fi
